@@ -1,0 +1,6 @@
+{
+  "A": { "name": "Test BBQ House", "items": [
+    { "category": "BBQ", "name": "Chicken Tikka", "price": 650 },
+    { "category": "Rice", "name": "Chicken Biryani", "price": 450 } ] },
+  "B": { "name": "Test River Cafe", "items": [] }
+}

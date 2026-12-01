@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: muzaffarabad-food-bot
+    runtime: node
+    plan: free
+    # Refreshes Google ratings on every deploy; falls back to the committed data if the key is missing.
+    buildCommand: node scripts/fetch-restaurants.js || echo "Using committed data/restaurants.json"
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: GOOGLE_MAPS_API_KEY
+        sync: false
+      - key: VERIFY_TOKEN
+        sync: false
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+      - key: APP_SECRET
+        sync: false

@@ -1,0 +1,11 @@
+{
+  "updatedAt": "2026-12-01T00:00:00.000Z",
+  "restaurants": [
+    { "id": "A", "name": "Test BBQ House", "rating": 4.6, "reviews": 900, "type": "Barbecue restaurant",
+      "phone": "0300 0000001", "phoneIntl": "+92 300 0000001", "address": "Test Road, Muzaffarabad",
+      "mapsUrl": "https://maps.google.com/?cid=1", "price": "Rs Rs", "delivery": true, "dineIn": true, "takeout": true,
+      "hours": ["Monday: 12:00 – 11:00 PM","Tuesday: 12:00 – 11:00 PM","Wednesday: 12:00 – 11:00 PM","Thursday: 12:00 – 11:00 PM","Friday: 12:00 – 11:00 PM","Saturday: 12:00 – 11:00 PM","Sunday: 12:00 – 11:00 PM"] },
+    { "id": "B", "name": "Test River Cafe", "rating": 4.4, "reviews": 300, "type": "Cafe",
+      "phone": "", "address": "Test Bazaar, Muzaffarabad", "mapsUrl": "https://maps.google.com/?cid=2", "hours": [] }
+  ]
+}

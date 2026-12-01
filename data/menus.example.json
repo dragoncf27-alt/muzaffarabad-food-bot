@@ -1,0 +1,13 @@
+{
+  "ChIJ_place_id_from_restaurants_json": {
+    "name": "Example Restaurant",
+    "updated": "2026-12",
+    "menuUrl": "https://link-to-a-menu-photo-or-page (optional, shown if items is empty)",
+    "items": [
+      { "category": "BBQ", "name": "Chicken Tikka", "price": 650 },
+      { "category": "BBQ", "name": "Seekh Kabab (4 pcs)", "price": 900 },
+      { "category": "Karahi", "name": "Chicken Karahi (half)", "price": 1400 },
+      { "category": "Drinks", "name": "Kashmiri Chai", "price": 150 }
+    ]
+  }
+}
