@@ -65,7 +65,7 @@ details ul{list-style:disc;padding-left:20px}details li{border:0;padding:0;margi
 <p class="muted">Ratings from Google Maps · updated ${esc(data.updatedAt?.slice(0, 10) || "n/a")}</p>${rows ? `<ul>${rows}</ul>` : `<p>Restaurant list is being set up — please check back soon.</p>`}</body></html>`;
 }
 
-const server = http.createServer(async (req, res) => {
+async function handler(req, res) {
   const url = new URL(req.url, "http://localhost");
 
   // Meta calls this once to verify the webhook.
@@ -84,8 +84,8 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(401).end();
       return;
     }
-    res.writeHead(200).end(); // answer Meta quickly, then reply
-
+    // Send replies before answering Meta: on serverless hosts the function
+    // is frozen as soon as the response ends.
     try {
       const body = JSON.parse(raw.toString("utf8"));
       for (const entry of body.entry || []) {
@@ -101,6 +101,7 @@ const server = http.createServer(async (req, res) => {
     } catch (e) {
       console.error("Webhook error:", e);
     }
+    res.writeHead(200).end();
     return;
   }
 
@@ -113,6 +114,11 @@ const server = http.createServer(async (req, res) => {
     return;
   }
   res.writeHead(404).end("Not found");
-});
+}
 
-server.listen(PORT, () => console.log(`Listening on port ${PORT}`));
+// Vercel imports this file and calls handler() per request;
+// `node server.js` runs it as a normal always-on server.
+module.exports = handler;
+if (require.main === module) {
+  http.createServer(handler).listen(PORT, () => console.log(`Listening on port ${PORT}`));
+}

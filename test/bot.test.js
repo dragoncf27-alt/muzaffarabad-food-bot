@@ -38,3 +38,8 @@ test("out-of-range number and no match", () => {
   assert.match(bot()("u1", "99"), /between 1 and 2/);
   assert.match(bot()("u1", "sushi"), /nothing matched/);
 });
+
+test("page command works without remembered state", () => {
+  assert.match(bot()("u1", "page 1"), /Test BBQ House/);
+  assert.match(bot()("u2", "page 5"), /That's all the restaurants/);
+});

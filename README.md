@@ -20,7 +20,7 @@ Bot:   1. Some BBQ Place
        🍽️ Menu: Chicken Tikka — Rs 650 ...
 ```
 
-Commands: `list`, `more`, a number, `delivery`, or any dish or name (`biryani`, `bbq`, `cafe`).
+Commands: `list`, `page 2`, a number, `delivery`, or any dish or name (`biryani`, `bbq`, `cafe`).
 
 ## Files
 

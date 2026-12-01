@@ -85,7 +85,7 @@ function page(restaurants, p) {
   const slice = restaurants.slice(start, start + PAGE_SIZE);
   if (!slice.length) return "That's all the restaurants. Reply *list* to start again.";
   const lines = slice.map((r, i) => listLine(r, start + i + 1));
-  const more = start + PAGE_SIZE < restaurants.length ? "\nReply *more* for the next 10." : "";
+  const more = start + PAGE_SIZE < restaurants.length ? `\nReply *page ${p + 2}* for the next 10.` : "";
   return `🍴 *Top-rated restaurants in Muzaffarabad* (${start + 1}–${start + slice.length} of ${restaurants.length})\n\n${lines.join("\n")}\n\nReply with a *number* to see contact, location and menu.${more}`;
 }
 
@@ -94,7 +94,7 @@ const HELP = [
   "",
   "• *list* — top-rated restaurants",
   "• a *number* (e.g. 3) — contact number, location & menu",
-  "• *more* — next 10",
+  "• *page 2* — next 10",
   "• *delivery* — places that deliver",
   "• or type a dish or name, e.g. *biryani*, *bbq*, *cafe*",
 ].join("\n");
@@ -115,8 +115,15 @@ function createBot(data) {
       state.set(from, 0);
       return page(restaurants, 0);
     }
+    const pageCmd = t.match(/^page\s*(\d+)$/);
+    if (pageCmd) {
+      const p = Math.max(0, Number(pageCmd[1]) - 1);
+      state.set(from, p);
+      return page(restaurants, p);
+    }
     if (t === "more" || t === "next") {
-      const p = (state.get(from) ?? -1) + 1;
+      // Best effort: serverless hosts may forget the last page between messages.
+      const p = (state.get(from) ?? 0) + 1;
       state.set(from, p);
       return page(restaurants, p);
     }

@@ -1,0 +1,6 @@
+{
+  "buildCommand": "node scripts/fetch-restaurants.js || echo Using committed data",
+  "outputDirectory": "public",
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }],
+  "functions": { "api/index.js": { "includeFiles": "data/**" } }
+}
