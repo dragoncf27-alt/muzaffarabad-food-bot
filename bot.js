@@ -7,11 +7,18 @@ const path = require("path");
 const PAGE_SIZE = 10;
 const MAX_LEN = 4000; // WhatsApp text limit is 4096
 
-function loadData(dir = path.join(__dirname, "data")) {
-  const read = (f, fallback) => {
-    try { return JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); }
-    catch { return fallback; }
-  };
+function loadData(dir) {
+  // Default: static require() so hosting bundlers (Vercel) include the files.
+  const read = dir
+    ? (f, fallback) => {
+        try { return JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); }
+        catch { return fallback; }
+      }
+    : (f, fallback) => {
+        try {
+          return f === "restaurants.json" ? require("./data/restaurants.json") : require("./data/menus.json");
+        } catch { return fallback; }
+      };
   const { restaurants = [], updatedAt = null } = read("restaurants.json", {});
   const menus = read("menus.json", {});
   return { restaurants, menus, updatedAt };
