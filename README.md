@@ -58,24 +58,24 @@ Google Maps doesn't share menu data through its API, so menus are added in `data
 3. For a real number, add your own business phone number there (it can't already be used on the normal WhatsApp app).
 4. **App Settings → Basic** → copy the **App Secret**.
 
-### 6. Deploy (Render, free)
-1. Put this folder in a GitHub repo.
-2. https://render.com → **New → Blueprint** → choose the repo (it reads `render.yaml`).
-3. Fill in the environment variables: `GOOGLE_MAPS_API_KEY`, `VERIFY_TOKEN` (any secret word you choose), `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `APP_SECRET`.
-4. After it deploys you get a URL like `https://muzaffarabad-food-bot.onrender.com`.
+### 6. Deploy (Vercel, free — already done)
+The site is live at **https://muzaffarabad-food-bot.vercel.app** and redeploys on every push to `main`.
+1. Open https://vercel.com → project **muzaffarabad-food-bot** → **Settings → Environment Variables**.
+2. Add `GOOGLE_MAPS_API_KEY`, `VERIFY_TOKEN` (any secret word you choose), `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `APP_SECRET`.
+3. **Deployments → ⋯ → Redeploy** so the new keys take effect (the build fetches the restaurants).
+
+(`render.yaml` is kept as an alternative; Render needs a card on file even for its free plan.)
 
 ### 7. Connect WhatsApp to the server
 In the Meta app: **WhatsApp → Configuration → Webhook → Edit**
-- Callback URL: `https://YOUR-APP.onrender.com/webhook`
+- Callback URL: `https://muzaffarabad-food-bot.vercel.app/webhook`
 - Verify token: the same `VERIFY_TOKEN`
 - Then **subscribe** to the `messages` field.
 
 Send "hi" to your WhatsApp number. Done ✅
 
-> Render's free plan sleeps after 15 min idle, so the first message after a quiet spell can take ~30–50 s. The $7/month plan avoids that.
-
 ## Keeping ratings fresh
-Every deploy re-fetches ratings from Google. To refresh, click **Manual Deploy** in Render (or set a Render cron job to redeploy weekly).
+Every deploy re-fetches ratings from Google. To refresh, click **Redeploy** in Vercel.
 
 ## Run tests
 ```powershell
